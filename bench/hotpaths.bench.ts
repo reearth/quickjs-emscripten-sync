@@ -15,7 +15,7 @@
 // skipping dispose keeps the numbers comparable without that noise.
 import { getQuickJS  } from "quickjs-emscripten";
 import type {QuickJSContext} from "quickjs-emscripten";
-import { bench, describe, beforeAll } from "vitest";
+import { beforeAll, describe, test } from "vitest";
 
 import { Arena } from "../src/index";
 
@@ -37,14 +37,12 @@ describe("eval + unmarshal", () => {
     arena = await newArena();
   });
   const code = `({ items: Array.from({length: 20}, (_, i) => ({ id: i, name: "item" + i, ok: i % 2 === 0 })) })`;
-  bench(
-    "A. eval+unmarshal object (20 items)",
-    () => {
+  test("A. eval+unmarshal object (20 items)", async ({ bench }) => {
+    await bench("A. eval+unmarshal object (20 items)", () => {
       const r = arena.evalCode(code);
       void r.items.length;
-    },
-    { iterations: 300, warmupIterations: 20, time: 0 },
-  );
+    }).run({ iterations: 300, warmupIterations: 20, time: 0 });
+  });
 });
 
 describe("marshal", () => {
@@ -54,13 +52,11 @@ describe("marshal", () => {
   beforeAll(async () => {
     arena = await newArena();
   });
-  bench(
-    "B. expose/marshal nested object",
-    () => {
+  test("B. expose/marshal nested object", async ({ bench }) => {
+    await bench("B. expose/marshal nested object", () => {
       arena.expose({ ["d" + (i++ & 1023)]: data });
-    },
-    { iterations: 2000, warmupIterations: 100, time: 0 },
-  );
+    }).run({ iterations: 2000, warmupIterations: 100, time: 0 });
+  });
 });
 
 describe("host fn called from VM", () => {
@@ -70,13 +66,11 @@ describe("host fn called from VM", () => {
     let sum = 0;
     arena.expose({ add: (a: number, b: number) => (sum += a + b) });
   });
-  bench(
-    "C. host fn called from VM (x500)",
-    () => {
+  test("C. host fn called from VM (x500)", async ({ bench }) => {
+    await bench("C. host fn called from VM (x500)", () => {
       arena.evalCode(`for (let i = 0; i < 500; i++) add(i, 1);`);
-    },
-    { iterations: 100, warmupIterations: 10, time: 0 },
-  );
+    }).run({ iterations: 100, warmupIterations: 10, time: 0 });
+  });
 });
 
 describe("sync writes", () => {
@@ -86,13 +80,11 @@ describe("sync writes", () => {
     const synced = arena.sync({ items: [] as number[] });
     arena.expose({ data: synced });
   });
-  bench(
-    "D. sync writes from VM (x200)",
-    () => {
+  test("D. sync writes from VM (x200)", async ({ bench }) => {
+    await bench("D. sync writes from VM (x200)", () => {
       arena.evalCode(`for (let i = 0; i < 200; i++) data.items[i] = i;`);
-    },
-    { iterations: 200, warmupIterations: 10, time: 0 },
-  );
+    }).run({ iterations: 200, warmupIterations: 10, time: 0 });
+  });
 });
 
 describe("re-marshal cached object", () => {
@@ -102,13 +94,11 @@ describe("re-marshal cached object", () => {
     arena = await newArena();
     arena.expose({ base: data });
   });
-  bench(
-    "E. re-marshal same object",
-    () => {
+  test("E. re-marshal same object", async ({ bench }) => {
+    await bench("E. re-marshal same object", () => {
       arena.expose({ base: data });
-    },
-    { iterations: 10000, warmupIterations: 200, time: 0 },
-  );
+    }).run({ iterations: 10000, warmupIterations: 200, time: 0 });
+  });
 });
 
 describe("call unmarshalled VM fn", () => {
@@ -119,11 +109,9 @@ describe("call unmarshalled VM fn", () => {
     arena = await newArena();
     f = arena.evalCode(`(a, b) => a + b`);
   });
-  bench(
-    "F. call unmarshalled VM fn",
-    () => {
+  test("F. call unmarshalled VM fn", async ({ bench }) => {
+    await bench("F. call unmarshalled VM fn", () => {
       void f(i++, 1);
-    },
-    { iterations: 10000, warmupIterations: 200, time: 0 },
-  );
+    }).run({ iterations: 10000, warmupIterations: 200, time: 0 });
+  });
 });
