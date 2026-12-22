@@ -45,6 +45,10 @@ jobs:
       contents: read
       id-token: write # for npm provenance and trusted publishing
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
         with:

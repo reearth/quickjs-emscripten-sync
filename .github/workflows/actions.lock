@@ -8,19 +8,24 @@ workflows:
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'davelosert/vitest-coverage-report-action@v2.13.2'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/pr_title.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.5.0'
         - 'actions/github-script@v9.0.0'
         - 'actions/setup-node@v7.2.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/tag-release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.5.0'
+        - 'step-security/harden-runner@v2.24.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -57,3 +62,8 @@ dependencies:
         commit: 'sha1-74c2d9210b4fc44c84d8213f61d7ec99837b7aa0'
         owner_id: 4287128
         repo_id: 501176456
+    'step-security/harden-runner@v2.24.1':
+        ref: 'v2.24.1'
+        commit: 'sha1-2729a7c62761011636927c1fdd6ae297c79cf96c'
+        owner_id: 88700172
+        repo_id: 422287306

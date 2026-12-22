@@ -30,6 +30,10 @@ jobs:
       github.event.pull_request.merged == true &&
       startsWith(github.event.pull_request.head.ref, 'release/v')
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
       - name: Generate GitHub App token
         id: app-token
         uses: actions/create-github-app-token@v3.5.0
