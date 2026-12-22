@@ -30,7 +30,7 @@
   "engines": {
     "node": ">=12"
   },
-  "packageManager": "npm@11.14.1",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "build": "tsc && vite build",
     "test": "vitest",
@@ -43,14 +43,27 @@
   },
   "devDependencies": {
     "@jitl/quickjs-wasmfile-debug-sync": "^0.32.0",
-    "@vitest/coverage-v8": "^4.1.10",
-    "eslint": "^10.6.0",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
     "eslint-config-reearth": "^0.4.0",
-    "prettier": "^3.9.4",
+    "prettier": "^3.10.3",
     "quickjs-emscripten": "^0.32.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.6",
-    "vite-plugin-dts": "^4.3.0",
-    "vitest": "^4.1.10"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "eslint-config-reearth": {
+      "typescript-eslint": "^8.76.0",
+      "eslint-plugin-import-x": "^4.20.3"
+    },
+    "@microsoft/api-extractor": {
+      "semver": "^7.8.6"
+    },
+    "@rushstack/node-core-library": {
+      "semver": "^7.8.6"
+    }
   }
 }
